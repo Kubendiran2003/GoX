@@ -1,0 +1,307 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background-color: #4CAF50;
+}
+
+/* Player positioning */
+.player {
+    position: absolute;
+    z-index: 5;
+}
+
+.bowler {
+    top: 450px;
+    left: 150px;
+    width: 60px;
+    height: 80px;
+}
+
+.batsman {
+    top: 420px;
+    left: 550px;
+    width: 60px;
+    height: 80px;
+}
+
+.bat  {
+    position: absolute;
+    z-index: 5;
+    top: 440px;
+    left: 550px;
+
+}
+
+.player img {
+    width: 100%;
+    height: 100%;
+}
+
+/* Cricket ball */
+.ball {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(circle at 30% 30%, #ff6b6b, #cc5252);
+    border-radius: 50%;
+    border: 2px solid #8b0000;
+    z-index: 4;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    display: none;
+    transition: all 0.1s ease;
+}
+
+.ball.hit {
+    animation: ballHit 0.3s ease-out;
+    background: radial-gradient(circle at 30% 30%, #ffff6b, #cccc44);
+    box-shadow: 0 0 15px rgba(255, 255, 107, 0.6);
+    border: 2px solid #ffd700;
+}
+
+@keyframes ballHit {
+    0% { 
+        transform: scale(1); 
+    }
+    50% { 
+        transform: scale(1.5) rotate(180deg); 
+    }
+    100% { 
+        transform: scale(1.2) rotate(360deg); 
+    }
+}
+
+/* Wickets */
+.wickets {
+    position: absolute;
+    top: 430px;
+    left: 620px;
+    width: 40px;
+    height: 60px;
+    z-index: 3;
+}
+
+.wickets img {
+    width: 100%;
+    height: 100%;
+}
+
+/* Scoreboard */
+#scoreboard {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #00ff00;
+    padding: 15px;
+    border-radius: 10px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    z-index: 10;
+    min-width: 200px;
+}
+
+.score-item {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.score-item span {
+    color: #ffff00;
+}
+
+/* Game Controls */
+#gameControls {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 10px;
+    border: 3px solid #2c5234;
+    z-index: 10;
+    max-width: 350px;
+}
+
+#bowlingControls {
+    margin-bottom: 15px;
+}
+
+#bowlingControls h3 {
+    margin: 0 0 10px 0;
+    color: #2c5234;
+    text-align: center;
+}
+
+#bowlingControls div {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#bowlingControls label {
+    font-weight: bold;
+    color: #2c5234;
+    min-width: 70px;
+}
+
+#bowlingControls input[type="range"] {
+    flex: 1;
+    margin: 0 10px;
+}
+
+#bowlingControls span {
+    min-width: 120px;
+    text-align: center;
+    font-weight: bold;
+    color: #1565c0;
+    font-size: 12px;
+}
+
+#bowlButton {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff5722;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#bowlButton:hover {
+    background-color: #d84315;
+}
+
+#bowlButton:disabled {
+    background-color: #bdbdbd;
+    cursor: not-allowed;
+}
+
+#gameStatus {
+    border-top: 2px solid #e0e0e0;
+    padding-top: 15px;
+}
+
+#instructions {
+    background-color: #e8f5e8;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    color: #2c5234;
+    font-weight: bold;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+#newGameButton {
+    width: 100%;
+    padding: 10px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#newGameButton:hover {
+    background-color: #388e3c;
+}
+
+/* Animation classes */
+.bowling-action {
+    animation: bowlingMotion 0.3s ease-in-out;
+}
+
+.batting-action {
+    animation: battingMotion 0.2s ease-in-out;
+}
+
+.celebration {
+    animation: celebrate 1s ease-in-out;
+}
+
+.swinging {
+    animation: batSwing .3s ease-in-out;
+}
+
+@keyframes bowlingMotion {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(-15deg) scale(1.1); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes battingMotion {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(25deg) scale(1.1); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes celebrate {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1) rotate(5deg); }
+    75% { transform: scale(1.1) rotate(-5deg); }
+}
+
+@keyframes batSwing {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(45deg); }
+    50% { transform: rotate(90deg); }
+    75% { transform: rotate(45deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Ball trail effect */
+.ball-trail {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: rgba(255, 107, 107, 0.6);
+    border-radius: 50%;
+    z-index: 2;
+    animation: fadeOut 1s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+/* Hit effect */
+.hit-effect {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #ffeb3b;
+    border-radius: 50%;
+    z-index: 6;
+    animation: hitExpand 0.5s ease-out forwards;
+}
+
+@keyframes hitExpand {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* Out effect */
+.out-effect {
+    position: absolute;
+    color: #f44336;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 7;
+    animation: outAnnounce 2s ease-out forwards;
+}
+
+@keyframes outAnnounce {
+    0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+    50% { transform: scale(1.2) rotate(0deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 0; }
+} 

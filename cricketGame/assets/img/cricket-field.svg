@@ -1,0 +1,84 @@
+<svg width="1200" height="700" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <defs>
+    <radialGradient id="fieldGradient" cx="50%" cy="50%">
+      <stop offset="0%" style="stop-color:#7CB342;stop-opacity:1" />
+      <stop offset="80%" style="stop-color:#558B2F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#33691E;stop-opacity:1" />
+    </radialGradient>
+    <pattern id="grassPattern" patternUnits="userSpaceOnUse" width="20" height="20">
+      <rect width="20" height="20" fill="#7CB342"/>
+      <rect width="10" height="10" fill="#689F38" opacity="0.3"/>
+    </pattern>
+  </defs>
+  
+  <!-- Field background -->
+  <rect width="1200" height="700" fill="url(#fieldGradient)"/>
+  <rect width="1200" height="700" fill="url(#grassPattern)" opacity="0.4"/>
+  
+  <!-- Cricket pitch (22 yards) -->
+  <rect x="120" y="420" width="500" height="80" fill="#D2B48C" stroke="#8B7355" stroke-width="3"/>
+  <rect x="125" y="425" width="490" height="70" fill="#DEB887"/>
+  
+  <!-- Bowling crease -->
+  <line x1="150" y1="420" x2="150" y2="500" stroke="#ffffff" stroke-width="4"/>
+  <line x1="590" y1="420" x2="590" y2="500" stroke="#ffffff" stroke-width="4"/>
+  
+  <!-- Popping crease -->
+  <line x1="130" y1="460" x2="170" y2="460" stroke="#ffffff" stroke-width="2"/>
+  <line x1="570" y1="460" x2="610" y2="460" stroke="#ffffff" stroke-width="2"/>
+  
+  <!-- Return crease -->
+  <line x1="130" y1="440" x2="130" y2="480" stroke="#ffffff" stroke-width="2"/>
+  <line x1="170" y1="440" x2="170" y2="480" stroke="#ffffff" stroke-width="2"/>
+  <line x1="570" y1="440" x2="570" y2="480" stroke="#ffffff" stroke-width="2"/>
+  <line x1="610" y1="440" x2="610" y2="480" stroke="#ffffff" stroke-width="2"/>
+  
+  <!-- Center line -->
+  <line x1="370" y1="420" x2="370" y2="500" stroke="#ffffff" stroke-width="1" stroke-dasharray="5,5" opacity="0.5"/>
+  
+  <!-- Boundary rope (simplified) -->
+  <ellipse cx="600" cy="460" rx="580" ry="340" fill="none" stroke="#ff4444" stroke-width="4" stroke-dasharray="10,5"/>
+  
+  <!-- Field positions markers -->
+  <circle cx="300" cy="300" r="3" fill="#ffeb3b"/>
+  <text x="300" y="290" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#333">Slip</text>
+  
+  <circle cx="500" cy="250" r="3" fill="#ffeb3b"/>
+  <text x="500" y="240" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#333">Cover</text>
+  
+  <circle cx="750" cy="350" r="3" fill="#ffeb3b"/>
+  <text x="750" y="340" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#333">Point</text>
+  
+  <circle cx="400" cy="600" r="3" fill="#ffeb3b"/>
+  <text x="400" y="590" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#333">Square Leg</text>
+  
+  <!-- Stadium background elements -->
+  <rect x="0" y="0" width="1200" height="100" fill="#8bc34a" opacity="0.3"/>
+  <rect x="0" y="600" width="1200" height="100" fill="#8bc34a" opacity="0.3"/>
+  
+  <!-- Spectator stands (simplified) -->
+  <rect x="50" y="50" width="100" height="40" fill="#424242" rx="5"/>
+  <rect x="1050" y="50" width="100" height="40" fill="#424242" rx="5"/>
+  <rect x="50" y="610" width="100" height="40" fill="#424242" rx="5"/>
+  <rect x="1050" y="610" width="100" height="40" fill="#424242" rx="5"/>
+  
+  <!-- Sight screen -->
+  <rect x="50" y="200" width="30" height="300" fill="#ffffff" stroke="#ccc" stroke-width="2"/>
+  <rect x="1120" y="200" width="30" height="300" fill="#ffffff" stroke="#ccc" stroke-width="2"/>
+  
+  <!-- Ground markings -->
+  <text x="600" y="680" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#2e7d32">CRICKET CHAMPIONSHIP</text>
+  
+  <!-- Direction indicators -->
+  <defs>
+    <marker id="arrowMarker" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#666"/>
+    </marker>
+  </defs>
+  
+  <!-- Bowling direction arrow -->
+  <line x1="100" y1="400" x2="650" y2="400" stroke="#666" stroke-width="2" marker-end="url(#arrowMarker)" opacity="0.5"/>
+  <text x="375" y="390" text-anchor="middle" font-family="Arial" font-size="12" fill="#666">BOWLING DIRECTION</text>
+  
+</svg> 

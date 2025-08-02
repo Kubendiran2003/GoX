@@ -1,0 +1,78 @@
+<html>
+
+<head>
+    <title>
+        Finish the Game - Cricket Championship
+    </title>
+
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script src="assets/js/challenge.js" > </script>
+</head>
+
+<body >
+
+    <div >
+        <img src="assets/img/cricket-field.svg" width="1200px"  />
+        
+        <!-- Cricket Players -->
+        <div class="player bowler" id="bowler">
+            <img src="assets/img/bowler-stick.svg" alt="Bowler" />
+        </div>
+        <div class="batdiv" id="batdiv">
+            <img src="assets/img/bat.svg" class ="bat" id="bat" alt="Bat" />
+        </div>
+        
+        <div class="player batsman" id="batsman">
+            <img src="assets/img/batsman.svg" alt="Batsman" />
+        </div>
+        
+        
+        <!-- Cricket Ball -->
+        <div class="ball" id="cricketBall"></div>
+        
+        <!-- Wickets -->
+        <div class="wickets" id="wickets">
+            <img src="assets/img/wickets.svg" alt="Wickets" />
+        </div>
+        
+        <!-- Scoreboard -->
+        <div id="scoreboard">
+            <div class="score-item">Score: <span id="totalScore">0</span></div>
+            <div class="score-item">Balls: <span id="ballCount">0</span>/6</div>
+            <div class="score-item">Overs: <span id="overCount">0</span></div>
+            <div class="score-item">Last Shot: <span id="lastShot">-</span></div>
+        </div>
+        
+        <!-- Game Controls -->
+        <div id="gameControls">
+            <div id="bowlingControls">
+                <h3>Bowling Controls</h3>
+                <div>
+                    <label>Speed: </label>
+                    <input type="range" id="bowlingSpeed" min="1" max="10" value="5">
+                    <span id="speedDisplay">5</span>
+                </div>
+                <div>
+                    <label>Direction: </label>
+                    <input type="range" id="bowlingDirection" min="-500" max="500" value="0">
+                    <span id="directionDisplay">0</span>
+                </div>
+                <button id="bowlButton">BOWL!</button>
+            </div>
+            
+            <div id="battingControls">
+                <h3>Batting Controls</h3>
+                <button id="batButton">BAT!</button>
+            </div>
+            
+            <div id="gameStatus">
+                            <div id="instructions">
+            
+        </div>
+        
+    </div>
+    
+    </div>
+</body>
+
+</html> 
